@@ -1,0 +1,18 @@
+{% extends 'admin/model.html' %}
+
+{% block header %}User{% endblock %}
+
+{% block body %}
+<div class="container">
+	<h1>Environment variable</h1>
+	<p>REGISTRATION_MODE: {{ registration_mode }}</p>
+	<p>order_to_reoptimization: {{ order_to_reoptimization }}</p>
+</div>
+<div class="container">
+	<nav>
+		<ul>
+			<li><a href="{{ url_for('projectenvvaradminbaseview.update') }}">Edit variable</a></li>
+		</ul>
+	</nav>
+</div>
+{% endblock %}

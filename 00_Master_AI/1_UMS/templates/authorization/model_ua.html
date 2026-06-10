@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>{% block title %}{% endblock %}</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/styles_ua.css') }}">
+	<link rel="icon" href="{{ url_for('static', filename='icon.ico') }}" type="image/x-icon">
+</head>
+<body>
+    {% block body %}
+	{% endblock %}
+</body>
+</html>

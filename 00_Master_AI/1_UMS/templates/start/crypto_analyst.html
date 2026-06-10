@@ -1,0 +1,31 @@
+{% extends 'start/model.html' %}
+
+{% block title %}S.I.G.M.A. - Analyst{% endblock %}
+
+{% block header %}Analyst{% endblock %}
+
+{% block body %}
+
+<main>
+	<div class="container">
+		<h2>Crypto index</h2>
+		<ul>
+			<li>Collected from major crypto assets</li>
+			<li>Helps determine the general direction of the crypto market</li>
+			<li>Can also be used for index arbitrage (buying below the index and selling above the index)</li>
+		</ul>
+		<canvas id="cryptoIndexChart" width="300" height="150"></canvas>
+		<table id="data-table-delta" border="1">
+			<thead>
+				<tr>
+					<th>Symbol (Assets)</th>
+					<th>Delta (Underbought/Overbought)</th>
+				</tr>
+			</thead>
+			<tbody>
+			</tbody>
+		</table>
+	</div>
+</main>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>{% block title %}{% endblock %}</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/styles_profile.css') }}">
+	<link rel="icon" href="{{ url_for('static', filename='icon.ico') }}" type="image/x-icon">
+	<!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.0.1/chart.umd.js"></script>
+</head>
+<body>
+	<header>
+		<div class="header_container">
+			<h1 class="sigma">
+				<img src="{{ url_for('static', filename='icon.ico') }}" alt="logo" style="height: 75px;">
+				S.I.G.M.A.
+			</h1>
+			<h1 class="block">{% block header %}{% endblock %}</h1>
+			{% if user_is_blocked %}
+				<h1 class="username_blocked">{{ username }} (Заблокирован)</h1>
+			{% else %}
+				<h1 class="username">{{ username }} (Обслуживается)</h1>
+			{% endif %}
+		</div>
+	</header>
+	<nav>
+		<ul>
+			<li><a href="/home">Back to main page</a></li>
+		</ul>
+	</nav>
+	<div class="container">
+	<nav>
+		<ul>
+			<li><a href="/profile/pay">Pay rent</a></li>
+			<li><a href="/profile/api">Add/Edit API</a></li>
+			<li><a href="/profile/statistics">Statistics</a></li>
+			<li><a href="{{ url_for('logout') }}">Logout</a></li>
+		</ul>
+	</nav>
+	{% block body %}
+	{% endblock %}
+	</div>
+	<button id="theme-toggle">Switch theme</button>
+	<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+</body>
+</html>

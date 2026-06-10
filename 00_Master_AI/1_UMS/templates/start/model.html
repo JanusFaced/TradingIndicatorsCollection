@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+		<meta charset="UTF-8">
+		<title>{% block title %}{% endblock %}</title>
+		<link rel="stylesheet" href="{{ url_for('static', filename='css/styles_start.css') }}">
+		<link rel="icon" href="{{ url_for('static', filename='icon.ico') }}" type="image/x-icon">
+		<!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.0.1/chart.umd.js"></script>
+</head>
+<body>
+	<header>
+		<nav>
+			<ul>
+				<li><img src="{{ url_for('static', filename='icon.ico') }}" alt="logo" style="height: 50px;"></li>
+				<li>S.I.G.M.A.</li>
+				<li>{% block header %}{% endblock %}</li>
+			</ul>
+		</nav>
+		{% if logged_in %}
+			{% if user_is_admin %}
+				<nav>
+					<ul>
+						<li><a href="/admin/">Admin Panel</a></li>
+						{% if user_is_blocked %}
+							<li><span class="username_blocked">{{ username }} (Blocked)</span></li>
+						{% else %}
+							<li><span class="username">{{ username }} (Serviced)</span></li>
+						{% endif %}
+							<li><a href="/profile">Profile</a></li>
+							<li><a href="{{ url_for('logout') }}">Logout</a></li>
+					</ul>
+				</nav>
+			{% else %}
+				<nav>
+					<ul>
+						{% if user_is_blocked %}
+							<li><span class="username_blocked">{{ username }} (Blocked)</span></li>
+						{% else %}
+							<li><span class="username">{{ username }} (Serviced)</span></li>
+						{% endif %}
+							<li><a href="/profile">Profile</a></li>
+							<li><a href="{{ url_for('logout') }}">Logout</a></li>
+					</ul>
+				</nav>
+			{% endif %}
+		{% else %}
+			<nav>
+				<ul>
+					<li>Hello! You are logged in as <span class="username">{{ username }}</span>!</li>
+					<li><a href="{{ url_for('register') }}">Register</a></li>
+					<li><a href="{{ url_for('login') }}">Login</a></li>
+				</ul>
+			</nav>
+		{% endif %}
+	</header>
+	{% block body %}
+	{% endblock %}
+	<footer>
+		<nav>
+			<ul>
+				<li><a href="/home">Home</a></li>
+				<li><a href="/crypto_analyst">Crypto Index</a></li>
+				<li><a href="/robots_accumulated">Strategy Tests (Simple Interest)</a></li>
+				<li><a href="/robots_reinvested">Strategy Tests (Compound Interest)</a></li>
+				<li><a href="/terms">Terms of Service</a></li>
+				<li><a href="/how_start">How to Start?</a></li>
+				<li><a href="/contact">Contacts</a></li>
+				<li><a href="/about">About Us</a></li>
+			</ul>
+		</nav>
+	</footer>
+	<button id="theme-toggle">Switch theme</button>
+	<script src="{{ url_for('static', filename='js/start.js') }}"></script>
+</body>
+</html>

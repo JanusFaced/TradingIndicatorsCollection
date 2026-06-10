@@ -1,0 +1,16 @@
+{% extends 'admin/model.html' %}
+
+{% block header %}Router{% endblock %}
+
+{% block body %}
+<div class="container">
+	<h2>Tables:</h2>
+	<div class="container">
+		<nav><ul><li><a href="/admin/useradminbaseview">User</a></li></ul></nav>
+		<nav><ul><li><a href="/admin/userapikeysadminbaseview">API Keys</a></li></ul></nav>
+		<nav><ul><li><a href="/admin/userrelaywalletkeysadminbaseview">Wallet Keys</a></li></ul></nav>
+		<nav><ul><li><a href="/admin/projectenvvaradminbaseview">Env Variables</a></li></ul></nav>
+	</div>
+</div>
+{% endblock %}
+

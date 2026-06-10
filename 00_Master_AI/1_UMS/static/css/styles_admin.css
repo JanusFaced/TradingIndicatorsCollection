@@ -1,0 +1,320 @@
+/* Светлая тема*/
+
+body.light-theme {
+	font-family: Arial, sans-serif;
+	background-color: #000000;
+	color: #000000; /* Черный текст */
+	margin: 0;
+	padding: 0;
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+}
+.light-theme .container {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px; /* добавляет внутренние отступы */
+    margin-top: 20px; /* добавляет верхние внешние отступы */
+    margin-bottom: 20px; /* добавляет нижние внешние отступы */
+}
+.light-theme table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #AAAAAA; /* Тёмный фон таблицы */
+}
+.light-theme th,
+.light-theme td {
+    border: 1px solid #000000;
+    text-align: center;
+    padding: 8px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+	max-width: 150px; /* Ограничение максимальной ширины столбцов */
+	word-break: break-word; /* Перенос слов на новые строки */
+}
+.light-theme th {
+    background-color: #CCCCCC; /* Тёмный фон заголовков */
+}
+.light-theme tr:nth-child(even) {
+    background-color: #BBBBBB; /* Чередование цветов строк */
+}
+.light-theme select,
+.light-theme input, {
+	width: 100%;
+	padding: 10px;
+	margin-top: 5px;
+	margin-bottom: 10px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	background-color: #ffffff;
+	color: #000000; /* Черный текст */
+}
+.light-theme .form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px; /* Отступы между элементами */
+}
+.light-theme .form-group label {
+    width: 100px; /* Ширина лейбла */
+    margin-right: 10px; /* Отступ между лейблом и полем ввода */
+    text-align: right; /* Выравнивание текста по правому краю */
+}
+.light-theme .form-group input {
+    flex: 1;
+}
+.light-theme button {
+	width: 100%;
+	padding: 10px;
+	font-size: 16px;
+	background-color: #50C878; /* Черный цвет фона */
+	color: #f5f5f5; /* Белый текст */
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	font-weight: bold; /* Жирный шрифт */
+}
+.light-theme button:hover {
+	background-color: #333333; /* Темнее черный цвет при наведении */
+}
+.light-theme .copy-btn {
+	background-color: #50C878; /* Черный */
+	border: none;
+	color: #f5f5f5;
+	padding: 10px 20px; /* Размер кнопки */
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 16px;
+	margin-top: 10px; /* Отступ сверху */
+	cursor: pointer;
+	border-radius: 5px; /* Округление углов */
+	width: auto;
+	font-weight: bold; /* Жирный шрифт */
+}
+.light-theme .copy-btn:hover {
+	background-color: #333333; /* Темнее черный при наведении */
+}
+.light-theme .input-group {
+	display: flex;
+	gap: 10px;
+}
+.light-theme .input-group input {
+	width: calc(100% - 10px);
+}
+.light-theme .input-group-2 {
+	gap: 10px;
+}
+.light-theme .input-group-2 input {
+	width: calc(100% - 30px);
+}
+.light-theme nav {
+	background-color: #50C878; /* Светло-серый фон */
+	padding: 0.5rem 0;
+	box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Теневой эффект */
+}
+.light-theme nav ul {
+	list-style-type: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	justify-content: space-around;
+}
+.light-theme nav ul li a {
+	color: #f5f5f5; /* Зеленый цвет текста */
+	text-decoration: none;
+	padding: 0.75rem 1.25rem; /* Увеличены отступы для большего текста */
+	font-size: 1.1rem; /* Увеличен размер текста */
+	font-weight: bold; /* Жирный шрифт */
+}
+.light-theme nav ul li a:hover {
+	background-color: #e0e0e0; /* Светло-серый фон при наведении */
+	color: #006400; /* Темно-зеленый цвет текста при наведении */
+}
+.light-theme .change {
+	text-decoration: none; /* Убираем подчеркивание */
+	color: #006400; /* Цвет ссылки */
+	font-weight: bold; /* Жирный шрифт */
+}
+.light-theme .change:hover {
+	color: #00AA00; /* Цвет ссылки при наведении */
+}
+
+/* Тёмная тема*/
+
+body.dark-theme {
+	font-family: Arial, sans-serif;
+	background-color: #121212;
+	color: #50C878; /* Изумрудовый цвет */
+	margin: 0;
+	padding: 0;
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+}
+.dark-theme .container {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px; /* добавляет внутренние отступы */
+    margin-top: 20px; /* добавляет верхние внешние отступы */
+    margin-bottom: 20px; /* добавляет нижние внешние отступы */
+}
+.dark-theme table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #333333;
+}
+.dark-theme th,
+.dark-theme td {
+    border: 1px solid #444444;
+    text-align: center;
+    padding: 8px;
+    color: #ffffff; /* Цвет текста в ячейках */
+    transition: background-color 0.3s ease, color 0.3s ease;
+	max-width: 150px; /* Ограничение максимальной ширины столбцов */
+	word-break: break-word; /* Перенос слов на новые строки */
+}
+.dark-theme th {
+    background-color: #555555; /* Тёмный фон заголовков */
+}
+.dark-theme tr:nth-child(even) {
+    background-color: #444444; /* Чередование цветов строк */
+}
+.dark-theme select,
+.dark-theme input {
+	width: 100%;
+	padding: 10px;
+	margin-top: 5px;
+	margin-bottom: 10px;
+	border: 1px solid #555;
+	border-radius: 4px;
+	background-color: #333;
+	color: #fff;
+}
+.dark-theme .form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px; /* Отступы между элементами */
+}
+
+.dark-theme .form-group label {
+    width: 100px; /* Ширина лейбла */
+    margin-right: 10px; /* Отступ между лейблом и полем ввода */
+    text-align: right; /* Выравнивание текста по правому краю */
+}
+
+.dark-theme .form-group input {
+    flex: 1;
+}
+.dark-theme button {
+	width: 100%;
+	padding: 10px;
+	font-size: 16px;
+	background-color: #087362; /* Черный цвет фона */
+	color: #fff; /* Белый текст */
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	font-weight: bold; /* Жирный шрифт */
+}
+.dark-theme button:hover {
+	background-color: #50C878; /* Темнее черный цвет при наведении */
+}
+.dark-theme .copy-btn {
+	background-color: #087362; /* Черный */
+	border: none;
+	color: white;
+	padding: 10px 20px; /* Размер кнопки */
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 16px;
+	margin-top: 10px; /* Отступ сверху */
+	cursor: pointer;
+	border-radius: 5px; /* Округление углов */
+	width: auto;
+	font-weight: bold; /* Жирный шрифт */
+}
+.dark-theme .copy-btn:hover {
+	background-color: #50C878; /* Темнее черный при наведении */
+}
+.dark-theme .input-group {
+	display: flex;
+	gap: 10px;
+}
+.dark-theme .input-group input {
+	width: calc(100% - 10px);
+}
+.dark-theme .input-group-2 {
+	gap: 10px;
+}
+.dark-theme .input-group-2 input {
+	width: calc(100% - 30px);
+}
+.dark-theme nav {
+	background-color: #333333;
+	color: #E0E0E0;
+	padding: 0.5rem 0;
+}
+.dark-theme nav ul {
+	list-style-type: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	justify-content: space-around;
+}
+.dark-theme nav ul li {
+	display: inline;
+}
+.dark-theme nav ul li a {
+	color: #50C878; /* Изумрудовый цвет */
+	text-decoration: none;
+	padding: 0.75rem 1.25rem; /* Увеличены отступы для большего текста */
+	font-size: 1.1rem; /* Увеличен размер текста */
+	font-weight: bold; /* Жирный шрифт */
+
+}
+.dark-theme nav ul li a:hover {
+	background-color: #50C878; /* Изумрудовый цвет */
+	color: #FFFFFF;
+}
+.dark-theme .change {
+	text-decoration: none; /* Убираем подчеркивание */
+	color: #AAAAAA; /* Цвет ссылки */
+	font-weight: bold; /* Жирный шрифт */
+}
+.dark-theme .change:hover {
+	color: #FFFFFF; /* Цвет ссылки при наведении */
+}
+
+#theme-toggle {
+  display: inline-block; /* Установите кнопке inline-block, чтобы она не занимала всю ширину */
+  width: auto; /* Автоматическая ширина кнопки */
+  max-width: 200px; /* Максимальная ширина кнопки */
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.light-theme #theme-toggle {
+  background-color: #f8f9fa; /* светлый фон */
+  color: #343a40; /* темный текст */
+  border: 2px solid #343a40; /* темная обводка */
+}
+.light-theme #theme-toggle:hover {
+  background-color: #e2e6ea;
+}
+
+.dark-theme #theme-toggle {
+  background-color: #343a40; /* темный фон */
+  color: #f8f9fa; /* светлый текст */
+  border: 2px solid #f8f9fa; /* светлая обводка */
+}
+.dark-theme #theme-toggle:hover {
+  background-color: #23272b;
+}

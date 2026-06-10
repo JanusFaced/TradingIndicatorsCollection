@@ -1,0 +1,57 @@
+{% extends 'authorization/model.html' %}
+
+{% block title %}S.I.G.M.A. - Authorization{% endblock %}
+
+{% block body %}
+
+<h1>Registration</h1>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <div>
+        {{ form.username.label }}
+        {{ form.username(size=20) }}
+        {% for error in form.username.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+    <div>
+        {{ form.email.label }}
+        {{ form.email(size=20) }}
+        {% for error in form.email.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+    <div>
+        {{ form.password.label }}
+        {{ form.password(size=20) }}
+        {% for error in form.password.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+    <div>
+        {{ form.confirm_password.label }}
+        {{ form.confirm_password(size=20) }}
+        {% for error in form.confirm_password.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+    <div>
+        {{ form.user_agree.label }}
+        <label>
+            <a href="/user_agreement" target="_blank">User Agreement</a>
+        </label>
+        {{ form.user_agree(size=20) }}
+        {% for error in form.user_agree.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+    <div>
+        {{ captcha_html(captcha)|safe }}
+    </div>
+    <div>
+        {{ form.submit() }}
+    </div>
+</form>
+<a href="{{ url_for('home') }}">Back</a>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'admin/model.html' %}
+
+{% block header %}User{% endblock %}
+
+{% block body %}
+<div class="container">
+	<table id="data-table-users" >
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Username</th>
+				<th>Email</th>
+				<th>Password's hash</th>
+				<th>Admin</th>
+				<th>Blocked</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for user in users %}
+			<tr>
+				<td>{{ user.id }}</td>
+				<td>{{ user.username }}</td>
+				<td>{{ user.email }}</td>
+				<td>{{ user.password }}</td>
+				<td>{{ user.is_admin }}</td>
+				<td>{{ user.is_blocked }}</td>
+				<td>
+					<a class="change" href="{{ url_for('useradminbaseview.edit_view', id=user.id) }}">Edit</a>
+				</td>
+			</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</div>
+<div class="container">
+	<nav>
+		<ul>
+			<li><a href="{{ url_for('useradminbaseview.create_view') }}">Add new account</a></li>
+		</ul>
+	</nav>
+</div>
+{% endblock %}

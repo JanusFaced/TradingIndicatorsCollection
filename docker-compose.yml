@@ -1,0 +1,21 @@
+services:
+    pipeline:
+        image: ind_collection_pipeline
+        build: ./pipeline
+        devices:
+            - /dev/dri:/dev/dri
+        command: sh -c "cd src && python main.py"
+        networks:
+            - app-network
+        volumes:
+            - ./pipeline/src/extract_files:/app/src/extract_files
+            - ./pipeline/src/logs:/app/src/logs
+
+volumes:
+    db-data:
+        name: projectsigmatrading_db-data
+        driver: local
+
+networks:
+    app-network:
+        driver: bridge

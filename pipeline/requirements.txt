@@ -1,0 +1,11 @@
+ccxt
+matplotlib==3.8.2
+numpy==1.26.2
+pandas==2.2.3
+requests==2.31.0
+python-dotenv==1.0.1
+concurrent-log-handler==0.9.25
+numba==0.61.0
+pyopencl==2026.1.2
+tensorflow==2.21.0
+keras==3.14.1
