@@ -162122,3 +162122,18 @@ Name: base_series, Length: 2673, dtype: float64
 2026-06-10 10:02:50,788 - Fortuna_Teller:custom_ta - INFO - day = 28 | predict_y = 0.18506425619125366
 2026-06-10 10:02:51,096 - Fortuna_Teller:custom_ta - INFO - day = 29 | predict_y = 0.18445803225040436
 2026-06-10 10:02:51,407 - Fortuna_Teller:custom_ta - INFO - day = 30 | predict_y = 0.18415330350399017
+2026-06-10 10:57:00,794 - Fortuna_Teller:main - INFO - Start model R_DINAMIC_TIME_#1_I500_D5_MA20_E0_C0_L0
+2026-06-10 10:57:00,804 - Fortuna_Teller:main - INFO - Start model R_STATIC_TIME_#1_I500_D5_MA20_E0_C0_L0
+2026-06-10 10:57:00,814 - Fortuna_Teller:main - INFO - Start model R_DINAMIC_AUTO_#1_I500_D5_MA20_E0_C0_L0
+2026-06-10 10:57:00,822 - Fortuna_Teller:main - INFO - Start model R_STATIC_AUTO_#1_I500_D5_MA20_E0_C0_L0
+2026-06-10 10:57:00,832 - Fortuna_Teller:main - INFO - Start model ARIMA_#1_I500_D5_MA20_E0_C0_L0
+2026-06-10 10:57:00,842 - Fortuna_Teller:main - INFO - Start model DNN_#1_I500_D5_MA20_E30_C0_L2
+2026-06-10 10:57:10,164 - Fortuna_Teller:custom_ta - INFO - day = 0 | predict_y = 0.7504532337188721
+2026-06-10 10:57:10,463 - Fortuna_Teller:custom_ta - INFO - day = 1 | predict_y = 0.7620663642883301
+2026-06-10 10:57:10,756 - Fortuna_Teller:custom_ta - INFO - day = 2 | predict_y = 0.7676423192024231
+2026-06-10 10:57:30,466 - Fortuna_Teller:main - INFO - Start model R_DINAMIC_TIME_#1_I500_D5_MA20_E0_C0_L0
+2026-06-10 10:57:30,481 - Fortuna_Teller:main - INFO - Start model R_STATIC_TIME_#1_I500_D5_MA20_E0_C0_L0
+2026-06-10 10:57:30,501 - Fortuna_Teller:main - INFO - Start model R_DINAMIC_AUTO_#1_I500_D5_MA20_E0_C0_L0
+2026-06-10 10:57:30,509 - Fortuna_Teller:main - INFO - Start model R_STATIC_AUTO_#1_I500_D5_MA20_E0_C0_L0
+2026-06-10 10:57:30,518 - Fortuna_Teller:main - INFO - Start model ARIMA_#1_I500_D5_MA20_E0_C0_L0
+2026-06-10 10:57:30,527 - Fortuna_Teller:main - INFO - Start model DNN_#1_I500_D5_MA20_E30_C0_L2

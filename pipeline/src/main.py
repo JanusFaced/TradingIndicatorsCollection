@@ -15,6 +15,7 @@ os.environ['LEVEL_CONFIG'] = 'INFO'
 os.environ['WAY_ZERO'] = str(current_dir)
 os.environ['WAY_TO_LOG_JOURNAL'] = str(current_dir/'logs'/'log_journal.log')
 os.environ['WAY_EXTRACT_FILES'] = str(current_dir/'extract_files')
+os.environ['WAY_TO_OPENCL_CODE'] = str(current_dir/'open_cl_code')
 
 make_logger.make()
 logger = logging.getLogger('Fortuna_Teller:main')
@@ -31,7 +32,6 @@ def main():
 	ohlcv = exchange.fetch_ohlcv(symbol, timeframe=interval, limit=limit)
 	data_frame = pd.DataFrame(ohlcv, columns=['datetime', 'open', 'high', 'low', 'close', 'volume'])
 	data_frame['datetime'] = pd.to_datetime(data_frame['datetime'], unit='ms')
-	#data_frame.set_index('datetime', inplace=True)
 
 	output_window = 30
 	past_step = 0
@@ -167,6 +167,52 @@ def main():
 	plt.plot(data_frame['final_predict_d_line'][-view_window:], label='final_predict_d_line', color='red')
 	plt.legend()
 	plt.savefig(str(os.environ['WAY_EXTRACT_FILES'] + '/my_plot_2.png'))
+	plt.close()
+
+def main_2():
+
+	exchange = ccxt.binance()
+	exchange.enableRateLimit = True
+
+	symbol = "BTC/USDT"
+	interval = "1d"
+	limit=1000
+
+	ohlcv = exchange.fetch_ohlcv(symbol, timeframe=interval, limit=limit)
+	data_frame = pd.DataFrame(ohlcv, columns=['datetime', 'open', 'high', 'low', 'close', 'volume'])
+	data_frame['datetime'] = pd.to_datetime(data_frame['datetime'], unit='ms')
+
+	future_days = 1
+	min_votes = 1.00
+	education_public = 20
+
+	list_of_models = [
+		{'TYPE_M': 'markov_chains', 'education': education_public, 'lags': 1, 'fragmentation': 2, 'name_value': 'close'},
+	]
+
+	for model_puck in list_of_models:
+		
+		type_model = model_puck['TYPE_M']
+		education = model_puck['education']
+		lags = model_puck['lags']
+		fragmentation = model_puck['fragmentation']
+		name_value = model_puck['name_value']
+
+		if type_model in ['markov_chains']:
+
+			data_frame['model_roc'] = custom_ta.markov_chains(
+				data_frame,
+				name_value=name_value,
+				education=education,
+				amount_lags=lags,
+				fragmentation=fragmentation,
+				future=future_days,
+				chunk_size=1024,
+			)
+
+	plt.plot(data_frame['model_roc'])
+	plt.legend()
+	plt.savefig(str(os.environ['WAY_EXTRACT_FILES'] + '/my_plot_3.png'))
 	plt.close()
 
 main()
